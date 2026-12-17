@@ -1,3 +1,4 @@
+{% load static %}
 <!DOCTYPE html>
 <html lang="en">
 
@@ -5,7 +6,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Staff Monitor — Freddy Fazbear's Pizza</title>
- 
+        <link rel="stylesheet" href="{% static 'css/employee_css.css' %}">
 </head>
 
 <body>
@@ -16,7 +17,7 @@
             <a href="employee-monitoring.html" class="active">Employee</a>
             <a href="troubleshoot.html">Troubleshoot</a>
             <a href="animatronic.html">Animatronic</a>
-            <a href="fazlogs.html">FazLogs</a>
+            <a href="">FazLogs</a>
         </nav>
         <div class="top-right">
             <span class="who" id="whoText"></span>

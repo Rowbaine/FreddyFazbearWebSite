@@ -11,3 +11,12 @@ def troubleshoot(request):
 
 def animatronics(request):
     return render(request, 'freddyfazbearPizzaria/animatronics.html')
+
+def dashboard(request):
+    return render(request, 'freddyfazbearPizzaria/dashboard.html')
+
+def login(request):
+    return render(request, 'freddyfazbearPizzaria/login.html')
+
+def employee_monitoring(request):
+    return render(request, 'freddyfazbearPizzaria/employee.html')
