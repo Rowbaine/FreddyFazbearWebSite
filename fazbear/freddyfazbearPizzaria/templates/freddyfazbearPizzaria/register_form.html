@@ -14,15 +14,13 @@
             <h1>Freddy Fazbear's</h1>
             <p class="sub">New Employee Registration — Store #01</p>
 
-            <form>
+            <form method="POST" >
+                <!-- {% csrf_token %} -->
                 <label for="username">Employee ID</label>
                 <input type="text" id="username" name="username" placeholder="e.g. M. Schmidt" autocomplete="off">
 
                 <label for="password">Password</label>
                 <input type="password" id="password" name="password" placeholder="••••••••" autocomplete="off">
-
-                <label for="confirm">Confirm Password</label>
-                <input type="password" id="confirm" name="confirm" placeholder="••••••••" autocomplete="off">
 
                 <button type="submit">Register</button>
             </form>
