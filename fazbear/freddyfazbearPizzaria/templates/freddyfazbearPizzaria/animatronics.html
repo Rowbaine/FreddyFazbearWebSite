@@ -31,40 +31,39 @@
         <h1>Animatronic Monitoring</h1>
         <p class="sub">Live status for all show-floor units</p>
 
-        <div class="unit-grid">
+        <div class="unit-list">
             {% for animatronic in animatronics %}
-            <div class="unit-card">
-                <div class="unit-head">
-                    <h3>{{animatronic.name}}</h3>
-                    <span class="status-pill pill-ok">IDLE</span>
+            <div class="unit-box">
+                <div class="unit-box-head">
+                    <h3>{{ animatronic.name }}</h3>
+                    <span
+                        class="status-pill {% if animatronic.health >= 60 %}pill-ok{% elif animatronic.health >= 30 %}pill-warn{% else %}pill-bad{% endif %}">
+                        {% if animatronic.health >= 60 %}IDLE{% elif animatronic.health >= 30 %}WARNING{% else %}NEEDS
+                        REPAIR{% endif %}
+                    </span>
                 </div>
-                <div class="avatar">
-                    <svg viewBox="0 0 300 160">
-                        <rect width="300" height="160" fill="#050505" />
-                        <circle cx="150" cy="80" r="45" fill="none" stroke="#8b5a2b" stroke-width="3" />
-                        <circle cx="132" cy="68" r="6" fill="#0ff" />
-                        <circle cx="168" cy="68" r="6" fill="#0ff" /><text x="50%" y="145" fill="#555"
-                            font-family="Courier New" font-size="11" text-anchor="middle">SHOW STAGE — CAM 01</text>
-                    </svg>
-                </div>
-                <div class="unit-body">
-                    <div class="row"><span>Location</span><span>Show Stage</span></div>
-                    <div class="row"><span>Battery</span><span>{{ animatronic.battery_level }}%</span></div>
-                    <div class="bar-bg">
-                        <!-- <div class="bar-fill ok" style="width:{{ animatronic.battery_level }}%;"></div> -->
+
+                <div class="unit-box-body">
+                    <div class="unit-info">
+                        <p class="unit-desc">{{ animatronic.description }}</p>
                     </div>
-                    <div class="row" style="margin-top:8px;"><span>Servo Health</span><span>{{ animatronic.servo_health }}%</span></div>
-                    <div class="row"><span>Last Diagnostic</span><span>04:00 — passed</span></div>
-                    <div class="mini-log">
-                        <p>{{ animatronic.description }}</p>
-                        
+
+                    <div class="unit-health">
+                        <div class="row"><span>Health</span><span>{{ animatronic.health }}%</span></div>
+                        <div class="bar-bg">
+                            <div class="bar-fill {% if animatronic.health >= 60 %}ok{% elif animatronic.health >= 30 %}warn{% else %}bad{% endif %}"
+                                data-health="{{ animatronic.health }}"></div>
+                        </div>
                     </div>
+
                     <div class="unit-actions">
                         <button class="act">Run diagnostic</button>
                         <button class="act">Send to charging dock</button>
                     </div>
                 </div>
             </div>
+            {% empty %}
+            <p style="text-align:center; color:#888;">No animatronics registered yet. Add one in the admin panel.</p>
             {% endfor %}
         </div>
 
