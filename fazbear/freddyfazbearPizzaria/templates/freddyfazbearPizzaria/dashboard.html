@@ -1,3 +1,4 @@
+{% load static %}
 <!DOCTYPE html>
 <html lang="en">
 
@@ -12,13 +13,13 @@
 
     <div class="topbar">
         <nav>
-            <a href="freddy-fazbears-pizza.html">Home</a>
-            <a href="admin.html" class="active">Dashboard</a>
-            <a href="employee-monitoring.html">Employee</a>
-            <a href="troubleshoot.html">Troubleshoot</a>
-            <a href="animatronic-monitoring.html">Animatronic</a>
-            <a href="fazlogs.html">FazLogs</a>
-            <a href="login.html">Login</a>
+            <a href="{% url 'homepage' %}">Home</a>
+            <a href="{% url 'dashboard' %}" class="active">Dashboard</a>
+            <a href="{% url 'employee_monitoring' %}">Employee</a>
+            <a href="{% url 'troubleshoot' %}">Troubleshoot</a>
+            <a href="{% url 'animatronics' %}">Animatronic</a>
+            <a href="">FazLogs</a>
+            <a href="{% url 'login' %}">Login</a>
         </nav>
         <span class="badge">RESTRICTED ACCESS</span>
     </div>

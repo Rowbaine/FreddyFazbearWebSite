@@ -1,0 +1,113 @@
+:root {
+    --pink: #ff00ff;
+    --cyan: #0ff;
+    --red: #ff2b2b;
+    --bg: #0d0d0d;
+    --panel: #181818;
+    --line: #333;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    background: var(--bg);
+    color: #fff;
+    font-family: 'Courier New', Courier, monospace;
+    margin: 0;
+}
+
+a {
+    color: var(--cyan);
+    text-decoration: none;
+}
+
+.gate-wrap {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+}
+
+.gate-panel {
+    background: var(--panel);
+    border: 1px solid var(--line);
+    padding: 32px 28px;
+    width: 100%;
+    max-width: 360px;
+    box-shadow: 0 0 30px rgba(255, 0, 255, 0.08);
+}
+
+.gate-panel h1 {
+    text-align: center;
+    margin: 0 0 4px;
+    color: var(--pink);
+    text-shadow: 0 0 5px #fff, 0 0 10px #fff, 0 0 20px var(--pink), 0 0 40px var(--pink);
+    font-size: 1.5rem;
+}
+
+.gate-panel .sub {
+    text-align: center;
+    color: #888;
+    font-size: 0.8rem;
+    margin-bottom: 22px;
+}
+
+.gate-panel label {
+    display: block;
+    font-size: 0.78rem;
+    color: #aaa;
+    margin: 14px 0 5px;
+}
+
+.gate-panel input {
+    width: 100%;
+    background: #0a0a0a;
+    border: 1px solid var(--cyan);
+    color: var(--cyan);
+    font-family: inherit;
+    font-size: 0.9rem;
+    padding: 9px 10px;
+    outline: none;
+}
+
+.gate-panel input:focus {
+    box-shadow: 0 0 6px var(--cyan);
+    border-color: #fff;
+}
+
+.gate-panel button {
+    width: 100%;
+    margin-top: 20px;
+    background: transparent;
+    border: 1px solid var(--pink);
+    color: var(--pink);
+    font-family: inherit;
+    font-weight: bold;
+    font-size: 0.9rem;
+    padding: 10px;
+    cursor: pointer;
+    text-shadow: 0 0 5px var(--pink);
+}
+
+.gate-panel button:hover {
+    background: var(--pink);
+    color: #111;
+    text-shadow: none;
+    box-shadow: 0 0 10px var(--pink);
+}
+
+.gate-error {
+    color: var(--red);
+    font-size: 0.75rem;
+    margin-top: 6px;
+}
+
+.gate-note {
+    text-align: center;
+    font-size: 0.75rem;
+    color: #666;
+    margin-top: 18px;
+}

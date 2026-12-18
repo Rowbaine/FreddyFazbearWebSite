@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Register — Freddy Fazbear's Pizza</title>
+    <link rel="stylesheet" href="css/register_css.css">
+</head>
+
+<body>
+    <div class="gate-wrap">
+        <div class="gate-panel">
+            <h1>Freddy Fazbear's</h1>
+            <p class="sub">New Employee Registration — Store #01</p>
+
+            <form method="POST" >
+                <!-- {% csrf_token %} -->
+                <label for="username">Employee ID</label>
+                <input type="text" id="username" name="username" placeholder="e.g. M. Schmidt" autocomplete="off">
+
+                <label for="password">Password</label>
+                <input type="password" id="password" name="password" placeholder="••••••••" autocomplete="off">
+
+                <button type="submit">Register</button>
+            </form>
+
+            <p class="gate-note">Already have an account? <a href="login.html">Log in</a></p>
+        </div>
+    </div>
+</body>
+
+</html>

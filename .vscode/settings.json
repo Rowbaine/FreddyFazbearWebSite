@@ -1,3 +1,5 @@
 {
-    "editor.codeActionWidget.includeNearbyQuickFixes": false
+    "editor.codeActionWidget.includeNearbyQuickFixes": false,
+    "python.terminal.activateEnvironment": false
+
 }
