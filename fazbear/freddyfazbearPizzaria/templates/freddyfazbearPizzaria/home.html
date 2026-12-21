@@ -7,23 +7,13 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Administrator — Freddy Fazbear's Pizza</title>
   <link rel="stylesheet" href="{% static 'css/home_css.css' %}">
+  <link rel="stylesheet" href="{% static 'css/navbar_css.css' %}">
   <script src="{% static 'script/home.js' %}" defer></script>
 </head>
 
 <body>
 
-  <div class="topbar">
-    <nav>
-      <a href="{% url 'homepage' %}" class="active">Home</a>
-      <a href="{% url 'dashboard' %}">Dashboard</a>
-      <a href="employee-monitoring.html">Employee</a>
-      <a href="{% url 'troubleshoot' %}">Troubleshoot</a>
-      <a href="{% url 'animatronic' %}">Animatronic</a>
-      <a href="">FazLogs</a>
-      <a href="{% url 'login' %}">Login</a>
-    </nav>
-    <span class="badge">RESTRICTED ACCESS</span>
-  </div>
+  {% include 'freddyfazbearPizzaria/navbar.html' %}
 
   <div class="wrap">
     <h1>Administrator Hub</h1>

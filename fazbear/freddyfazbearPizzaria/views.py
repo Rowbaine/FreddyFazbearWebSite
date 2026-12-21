@@ -22,3 +22,8 @@ def login(request):
 
 def employee_monitoring(request):
     return render(request, 'freddyfazbearPizzaria/employee.html')
+
+def animatronic_detail(request,animatronic_id):
+    animatronic = Animatronic.objects.get(id=animatronic_id)
+    context = {'animatronic': animatronic}
+    return render(request, 'freddyfazbearPizzaria/animatronic_detail.html', context)

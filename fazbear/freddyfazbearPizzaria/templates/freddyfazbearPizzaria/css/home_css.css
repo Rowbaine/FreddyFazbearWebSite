@@ -25,39 +25,6 @@
      text-decoration: none;
  }
 
- .topbar {
-     display: flex;
-     align-items: center;
-     justify-content: space-between;
-     flex-wrap: wrap;
-     gap: 10px;
-     background: #222;
-     padding: 12px 20px;
-     border-bottom: 3px solid var(--pink);
- }
-
- .topbar nav a {
-     color: var(--cyan);
-     margin: 0 8px;
-     text-decoration: none;
-     font-weight: bold;
-     text-shadow: 0 0 5px var(--cyan);
-     font-size: 0.85rem;
- }
-
- .topbar nav a.active {
-     color: var(--pink);
-     text-shadow: 0 0 8px var(--pink);
- }
-
- .badge {
-     border: 1px solid var(--red);
-     color: var(--red);
-     padding: 4px 10px;
-     font-size: 0.75rem;
-     text-shadow: 0 0 5px var(--red);
- }
-
  .wrap {
      max-width: 1000px;
      margin: 0 auto;

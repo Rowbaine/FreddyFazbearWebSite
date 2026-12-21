@@ -7,10 +7,13 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Administrator — Freddy Fazbear's Pizza</title>
     <link rel="stylesheet" href="{% static 'css/login_css.css' %}">
+    <link rel="stylesheet" href="{% static 'css/navbar_css.css' %}">
     <script src="{% static 'script/login.js' %}" defer></script>
 </head>
 
 <body>
+
+    {% include 'freddyfazbearPizzaria/navbar.html' %}
 
     <div id="loginGate" class="gate-wrap">
         <div class="gate-panel">
@@ -30,20 +33,6 @@
     </div>
 
     <div id="dashboard" class="hidden">
-        <div class="topbar">
-            <nav>
-                <a href="freddy-fazbears-pizza.html" class="active">Dashboard</a>
-                <a href="employee-monitoring.html">Employee</a>
-                <a href="troubleshoot.html">Troubleshoot</a>
-                <a href="animatronic.html">Animatronic</a>
-                <a href="fazlogs.html">FazLogs</a>
-            </nav>
-            <div class="top-right">
-                <span class="who" id="whoText"></span>
-                <span class="badge">RESTRICTED ACCESS</span>
-                <button class="logout-btn" id="logoutBtn">Log Out</button>
-            </div>
-        </div>
 
         <div class="wrap">
             <h1 class="dash-title">Administrator</h1>

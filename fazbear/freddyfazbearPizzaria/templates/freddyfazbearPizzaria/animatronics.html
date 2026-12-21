@@ -7,25 +7,13 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Animatronic Monitoring — Freddy Fazbear's Pizza</title>
     <link rel="stylesheet" href="{% static 'css/animatronics_css.css' %}">
+    <link rel="stylesheet" href="{% static 'css/navbar_css.css' %}">
     <script src="{% static 'script/animatronics.js' %}" defer></script>
 </head>
 
 <body>
 
-    <div class="topbar">
-        <nav>
-            <a href="freddy-fazbears-pizza.html">Dashboard</a>
-            <a href="employee-monitoring.html">Employee</a>
-            <a href="troubleshoot.html">Troubleshoot</a>
-            <a href="animatronic.html" class="active">Animatronic</a>
-            <a href="fazlogs.html">FazLogs</a>
-        </nav>
-        <div class="top-right">
-            <span class="who" id="whoText"></span>
-            <span class="badge">RESTRICTED ACCESS</span>
-            <button class="logout-btn" id="logoutBtn">Log Out</button>
-        </div>
-    </div>
+    {% include 'freddyfazbearPizzaria/navbar.html' %}
 
     <div class="wrap">
         <h1>Animatronic Monitoring</h1>
@@ -74,15 +62,6 @@
 
     <footer>Fazbear Entertainment — Internal Use Only. This is a fan-made demo interface, not a real monitoring system.
     </footer>
-
-    <script>
-        document.getElementById('whoText').textContent = 'Logged in as ' + (localStorage.getItem('ffp_user') || 'Staff');
-        document.getElementById('logoutBtn').addEventListener('click', function () {
-            localStorage.removeItem('ffp_auth');
-            localStorage.removeItem('ffp_user');
-            window.location.href = 'freddy-fazbears-pizza.html';
-        });
-    </script>
 
 </body>
 

@@ -1,0 +1,20 @@
+{% load static %}
+{% with page=request.resolver_match.url_name %}
+<div class="topbar">
+    <nav>
+        <a href="{% url 'homepage' %}" {% if page == 'homepage' %}class="active"{% endif %}>Home</a>
+        <a href="{% url 'dashboard' %}" {% if page == 'dashboard' %}class="active"{% endif %}>Dashboard</a>
+        <a href="{% url 'employee_monitoring' %}" {% if page == 'employee_monitoring' %}class="active"{% endif %}>Employee</a>
+        <a href="{% url 'troubleshoot' %}" {% if page == 'troubleshoot' %}class="active"{% endif %}>Troubleshoot</a>
+        <a href="{% url 'animatronics' %}" {% if page == 'animatronics' %}class="active"{% endif %}>Animatronic</a>
+        <a href="">FazLogs</a>
+        <a href="{% url 'login' %}" {% if page == 'login' %}class="active"{% endif %}>Login</a>
+    </nav>
+    <div class="top-right">
+        <span class="who" id="navWho" hidden></span>
+        <span class="badge">RESTRICTED ACCESS</span>
+        <button type="button" class="logout-btn" id="navLogout" data-login-url="{% url 'login' %}" hidden>Log Out</button>
+    </div>
+</div>
+{% endwith %}
+<script src="{% static 'script/navbar.js' %}" defer></script>

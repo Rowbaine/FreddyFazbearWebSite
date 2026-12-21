@@ -7,14 +7,11 @@ var loginGate = document.getElementById("loginGate");
 var dashboard = document.getElementById("dashboard");
 var loginForm = document.getElementById("loginForm");
 var gateError = document.getElementById("gateError");
-var whoText = document.getElementById("whoText");
-var logoutBtn = document.getElementById("logoutBtn");
 
 function showDashboard() {
   loginGate.classList.add("hidden");
   dashboard.classList.remove("hidden");
-  whoText.textContent =
-    "Logged in as " + (localStorage.getItem(USER_KEY) || "Staff");
+  document.dispatchEvent(new Event("ffp:auth-changed"));
 }
 
 function showGate() {
@@ -37,12 +34,4 @@ loginForm.addEventListener("submit", function (e) {
   localStorage.setItem(AUTH_KEY, "1");
   localStorage.setItem(USER_KEY, name);
   showDashboard();
-});
-
-logoutBtn.addEventListener("click", function () {
-  localStorage.removeItem(AUTH_KEY);
-  localStorage.removeItem(USER_KEY);
-  document.getElementById("username").value = "";
-  document.getElementById("password").value = "";
-  showGate();
 });
