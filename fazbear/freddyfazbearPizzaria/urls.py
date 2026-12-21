@@ -23,6 +23,6 @@ urlpatterns = [
     path('troubleshoot/', views.troubleshoot, name='troubleshoot'),
     path('animatronics/', views.animatronics, name='animatronics'),
     path('dashboard/', views.dashboard, name='dashboard'),
-    path ('login/', views.login, name='login'),
+    path ('login_user/', views.login_user, name='login'),
     path('employee-monitoring/', views.employee_monitoring, name='employee_monitoring'),
 ]
