@@ -1,0 +1,49 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Animatronic Detail — Freddy Fazbear's Pizza</title>
+    <link rel="stylesheet" href="{% static 'css/animatronics_css.css' %}">
+    <link rel="stylesheet" href="{% static 'css/navbar_css.css' %}">
+    <link rel="stylesheet" href="{% static 'css/animatronic_detail_css.css' %}">
+</head>
+
+<body>
+
+    {% include 'freddyfazbearPizzaria/navbar.html' %}
+
+    <div class="wrap">
+        <h1>Animatronic Detail</h1>
+        <p class="sub">Unit information</p>
+
+        <div class="unit-box detail-box">
+            <div class="unit-box-head">
+                <h3>Unit name</h3>
+                <span class="status-pill pill-ok">STATUS</span>
+            </div>
+
+            <dl class="detail-list">
+                <dt>ID</dt>
+                <dd>—</dd>
+
+                <dt>Name</dt>
+                <dd>—</dd>
+
+                <dt>Health</dt>
+                <dd>—</dd>
+
+                <dt>Description</dt>
+                <dd>—</dd>
+            </dl>
+        </div>
+    </div>
+
+    <footer>Fazbear Entertainment — Internal Use Only. This is a fan-made demo interface, not a real monitoring system.
+    </footer>
+
+</body>
+
+</html>
