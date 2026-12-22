@@ -7,20 +7,13 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>System Troubleshooting — Freddy Fazbear's Pizza</title>
   <link rel="stylesheet" href="{% static 'css/troubleshoot_css.css' %}">
+  <link rel="stylesheet" href="{% static 'css/navbar_css.css' %}">
   <script src="{% static 'script/troubleshoot.js' %}" defer></script>
 </head>
 
 <body>
 
-  <div class="topbar">
-    <nav>
-      <a href="freddy-fazbears-pizza.html">Site</a>
-      <a href="admin.html">Admin</a>
-      <a href="employee-monitoring.html">Staff Monitor</a>
-      <a href="/troubleshoot/" class="active">Troubleshoot</a>
-    </nav>
-    <span class="badge">RESTRICTED ACCESS</span>
-  </div>
+  {% include 'freddyfazbearPizzaria/navbar.html' %}
 
   <div class="wrap">
     <h1>System Troubleshooting</h1>

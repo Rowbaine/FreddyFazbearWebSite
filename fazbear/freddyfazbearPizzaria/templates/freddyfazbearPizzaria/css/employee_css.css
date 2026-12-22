@@ -24,65 +24,6 @@ a {
     color: var(--cyan);
 }
 
-.topbar {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    flex-wrap: wrap;
-    gap: 10px;
-    background: #222;
-    padding: 12px 20px;
-    border-bottom: 3px solid var(--pink);
-}
-
-.topbar nav a {
-    color: var(--cyan);
-    margin: 0 10px;
-    text-decoration: none;
-    font-weight: bold;
-    text-shadow: 0 0 5px var(--cyan);
-    font-size: 0.9rem;
-}
-
-.topbar nav a.active {
-    color: var(--pink);
-    text-shadow: 0 0 8px var(--pink);
-}
-
-.badge {
-    border: 1px solid var(--red);
-    color: var(--red);
-    padding: 4px 10px;
-    font-size: 0.75rem;
-    text-shadow: 0 0 5px var(--red);
-}
-
-.top-right {
-    display: flex;
-    align-items: center;
-    gap: 10px;
-}
-
-.who {
-    font-size: 0.78rem;
-    color: #7fffd4;
-}
-
-.logout-btn {
-    background: transparent;
-    border: 1px solid var(--red);
-    color: var(--red);
-    font-family: inherit;
-    font-size: 0.78rem;
-    padding: 5px 10px;
-    cursor: pointer;
-}
-
-.logout-btn:hover {
-    background: var(--red);
-    color: #111;
-}
-
 .wrap {
     max-width: 1000px;
     margin: 0 auto;

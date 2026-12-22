@@ -1,0 +1,64 @@
+.topbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 10px;
+    background: #222;
+    padding: 12px 20px;
+    border-bottom: 3px solid #ff00ff;
+    font-family: 'Courier New', Courier, monospace;
+}
+
+.topbar nav a {
+    color: #0ff;
+    margin: 0 8px;
+    text-decoration: none;
+    font-weight: bold;
+    text-shadow: 0 0 5px #0ff;
+    font-size: 0.9rem;
+}
+
+.topbar nav a.active {
+    color: #ff00ff;
+    text-shadow: 0 0 8px #ff00ff;
+}
+
+.topbar .top-right {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.topbar .who {
+    font-size: 0.78rem;
+    color: #7fffd4;
+}
+
+.topbar .badge {
+    border: 1px solid #ff2b2b;
+    color: #ff2b2b;
+    padding: 4px 10px;
+    font-size: 0.75rem;
+    text-shadow: 0 0 5px #ff2b2b;
+}
+
+.topbar .logout-btn {
+    background: transparent;
+    border: 1px solid #ff2b2b;
+    color: #ff2b2b;
+    font-family: inherit;
+    font-size: 0.78rem;
+    padding: 5px 10px;
+    cursor: pointer;
+}
+
+.topbar .logout-btn:hover {
+    background: #ff2b2b;
+    color: #111;
+}
+
+/* หน้า login/register: หักความสูง navbar ออก ไม่ให้เกิด scroll */
+.topbar ~ .gate-wrap {
+    min-height: calc(100vh - 60px);
+}

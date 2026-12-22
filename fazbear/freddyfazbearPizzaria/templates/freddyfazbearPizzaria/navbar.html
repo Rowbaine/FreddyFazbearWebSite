@@ -1,0 +1,29 @@
+{% load static %}
+{% with page=request.resolver_match.url_name %}
+<div class="topbar">
+    <nav>
+        <a href="{% url 'homepage' %}" {% if page == 'homepage' %}class="active"{% endif %}>Home</a>
+        <a href="{% url 'dashboard' %}" {% if page == 'dashboard' %}class="active"{% endif %}>Dashboard</a>
+        <a href="{% url 'employee_monitoring' %}" {% if page == 'employee_monitoring' %}class="active"{% endif %}>Employee</a>
+        <a href="{% url 'troubleshoot' %}" {% if page == 'troubleshoot' %}class="active"{% endif %}>Troubleshoot</a>
+        <a href="{% url 'animatronics' %}" {% if page == 'animatronics' %}class="active"{% endif %}>Animatronic</a>
+        <a href="">FazLogs</a>
+        {% if not user.is_authenticated %}
+            <a href="{% url 'login' %}" {% if page == 'login' %}class="active"{% endif %}>Login</a>
+        {% endif %}
+    </nav>
+    <div class="top-right">
+        {% if user.is_authenticated %}
+           <span class="who"> Logged in as {{user.username}} </span>
+        {% endif %}
+        <span class="badge">RESTRICTED ACCESS</span>
+        {% if user.is_authenticated %}
+            <form method="post" action="{% url 'logout' %}">
+                <!-- {% csrf_token %} -->
+                <button type="submit" class="logout-btn" >Log Out</button>
+            </form>
+        {% endif %}
+    </div>
+</div>
+{% endwith %}
+<script src="{% static 'script/navbar.js' %}" defer></script>
