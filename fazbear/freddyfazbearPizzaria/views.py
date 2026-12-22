@@ -45,7 +45,7 @@ def login_user(request):
     else:
         return render(request, 'freddyfazbearPizzaria/login.html')
 
-## ------------------- Login ------------------- ##
+## ------------------- Logout ------------------- ##
 @csrf_exempt
 @login_required
 def logout_user(request):

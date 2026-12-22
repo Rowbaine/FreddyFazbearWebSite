@@ -18,9 +18,9 @@
         {% endif %}
         <span class="badge">RESTRICTED ACCESS</span>
         {% if user.is_authenticated %}
-            <form method="post" action="">
+            <form method="post" action="{% url 'logout' %}">
                 <!-- {% csrf_token %} -->
-                <button type="submit" class="logout-btn">Log Out</button>
+                <button type="submit" class="logout-btn" >Log Out</button>
             </form>
         {% endif %}
     </div>
