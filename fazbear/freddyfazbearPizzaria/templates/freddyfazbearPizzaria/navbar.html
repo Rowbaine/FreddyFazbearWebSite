@@ -8,12 +8,21 @@
         <a href="{% url 'troubleshoot' %}" {% if page == 'troubleshoot' %}class="active"{% endif %}>Troubleshoot</a>
         <a href="{% url 'animatronics' %}" {% if page == 'animatronics' %}class="active"{% endif %}>Animatronic</a>
         <a href="">FazLogs</a>
-        <a href="{% url 'login' %}" {% if page == 'login' %}class="active"{% endif %}>Login</a>
+        {% if not user.is_authenticated %}
+            <a href="{% url 'login' %}" {% if page == 'login' %}class="active"{% endif %}>Login</a>
+        {% endif %}
     </nav>
     <div class="top-right">
-        <span class="who" id="navWho" hidden></span>
+        {% if user.is_authenticated %}
+           <span class="who"> Logged in as {{user.username}} </span>
+        {% endif %}
         <span class="badge">RESTRICTED ACCESS</span>
-        <button type="button" class="logout-btn" id="navLogout" data-login-url="{% url 'login' %}" hidden>Log Out</button>
+        {% if user.is_authenticated %}
+            <form method="post" action="">
+                <!-- {% csrf_token %} -->
+                <button type="submit" class="logout-btn">Log Out</button>
+            </form>
+        {% endif %}
     </div>
 </div>
 {% endwith %}

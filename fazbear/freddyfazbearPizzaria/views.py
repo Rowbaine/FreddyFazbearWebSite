@@ -2,23 +2,33 @@ from django.shortcuts import render,redirect
 from django.http import HttpResponse
 from django.contrib.auth import authenticate, login, logout
 from .models import Animatronic
-## ------------------- CSRF ------------------- ##
+## ------------------- CSRF Deactivate------------------- ##
 from django.views.decorators.csrf import csrf_exempt
 
+## ------------------- Login Required ------------------- ##
+from django.contrib.auth.decorators import login_required
 
+@login_required
 def homepage(request):
     return render(request, 'freddyfazbearPizzaria/home.html')
 
+@login_required
 def troubleshoot(request):
     return render(request, 'freddyfazbearPizzaria/troubleshoot.html')
 
+@login_required
 def animatronics(request):
     animatronics_list = Animatronic.objects.all()
     context = { 'animatronics': animatronics_list}
     return render(request, 'freddyfazbearPizzaria/animatronics.html',context)
 
+@login_required
 def dashboard(request):
     return render(request, 'freddyfazbearPizzaria/dashboard.html')
+
+@login_required
+def employee_monitoring(request):
+    return render(request, 'freddyfazbearPizzaria/employee.html')
 
 ## ------------------- Login ------------------- ##
 @csrf_exempt
@@ -35,5 +45,11 @@ def login_user(request):
     else:
         return render(request, 'freddyfazbearPizzaria/login.html')
 
-def employee_monitoring(request):
-    return render(request, 'freddyfazbearPizzaria/employee.html')
+## ------------------- Login ------------------- ##
+@csrf_exempt
+@login_required
+def logout_user(request):
+    if request.method == 'POST':
+        logout(request)
+    return redirect('login')
+
