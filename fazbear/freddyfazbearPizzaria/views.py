@@ -23,6 +23,7 @@ def animatronics(request):
     context = { 'animatronics': animatronics_list}
     return render(request, 'freddyfazbearPizzaria/animatronics.html',context)
 
+@login_required
 def animatronicsDetail(request,pk):
     target = Animatronic.objects.get(id=pk)
     return render(request, 'freddyfazbearPizzaria/animatronic_detail.html', {'animatronic': target})
@@ -30,7 +31,8 @@ def animatronicsDetail(request,pk):
 
 @login_required
 def dashboard(request):
-    return render(request, 'freddyfazbearPizzaria/dashboard.html')
+    animatronics_list = Animatronic.objects.all()
+    return render(request, 'freddyfazbearPizzaria/dashboard.html', {'animatronics': animatronics_list})
 
 @login_required
 def employee_monitoring(request):

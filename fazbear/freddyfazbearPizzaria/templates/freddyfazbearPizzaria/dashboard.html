@@ -21,19 +21,19 @@
         <div class="grid">
             <div class="card">
                 <div class="label">Animatronics Online</div>
-                <div class="stat ok">3 / 4</div>
+                <div class="stat ok">{{ animatronics|length }}</div>
             </div>
             <div class="card">
                 <div class="label">Active Staff On Shift</div>
-                <div class="stat ok">3</div>
+                <div class="stat ok">No Signal</div>
             </div>
             <div class="card">
                 <div class="label">Open Maintenance Tickets</div>
-                <div class="stat warn">2</div>
+                <div class="stat warn">No Signal</div>
             </div>
             <div class="card">
                 <div class="label">Building Power Draw</div>
-                <div class="stat ok">62%</div>
+                <div class="stat ok">No Signal</div>
             </div>
         </div>
 
@@ -46,30 +46,16 @@
                     <th>Status</th>
                     <th>Battery / Power</th>
                 </tr>
+                {% for animatronic in animatronics %}
                 <tr>
-                    <td>Freddy Fazbear</td>
-                    <td>Show Stage</td>
-                    <td><span class="status-dot dot-ok"></span>Idle</td>
-                    <td>98%</td>
+                    <td>{{ animatronic.name }}</td>
+                    <td>Show Floor</td>
+                    <td><span class="status-dot {% if animatronic.health >= 60 %}dot-ok{% elif animatronic.health >= 30 %}dot-warn{% else %}dot-bad{% endif %}"></span>
+                        {% if animatronic.health >= 60 %}IDLE{% elif animatronic.health >= 30 %}WARNING{% else %}NEEDS REPAIR{% endif %}
+                    </td>
+                    <td>{{ animatronic.health }}%</td>
                 </tr>
-                <tr>
-                    <td>Bonnie</td>
-                    <td>Show Stage</td>
-                    <td><span class="status-dot dot-ok"></span>Idle</td>
-                    <td>95%</td>
-                </tr>
-                <tr>
-                    <td>Chica</td>
-                    <td>Kitchen (backstage)</td>
-                    <td><span class="status-dot dot-warn"></span>Diagnostics running</td>
-                    <td>81%</td>
-                </tr>
-                <tr>
-                    <td>Foxy</td>
-                    <td>Pirate Cove</td>
-                    <td><span class="status-dot dot-bad"></span>Offline — needs service</td>
-                    <td>12%</td>
-                </tr>
+                {% endfor %}
             </table>
             <div class="actions">
                 <a href="animatronic-monitoring.html"><button class="act">Open animatronic monitor</button></a>
