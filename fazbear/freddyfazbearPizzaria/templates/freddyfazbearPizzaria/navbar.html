@@ -7,6 +7,7 @@
         <a href="{% url 'employee_monitoring' %}" {% if page == 'employee_monitoring' %}class="active"{% endif %}>Employee</a>
         <a href="{% url 'troubleshoot' %}" {% if page == 'troubleshoot' %}class="active"{% endif %}>Troubleshoot</a>
         <a href="{% url 'animatronics' %}" {% if page == 'animatronics' %}class="active"{% endif %}>Animatronic</a>
+        <a href="{% url 'notes' %}" {% if page == 'notes' %}class="active"{% endif %}>Notes</a>
         <a href="">FazLogs</a>
         {% if not user.is_authenticated %}
             <a href="{% url 'login' %}" {% if page == 'login' %}class="active"{% endif %}>Login</a>

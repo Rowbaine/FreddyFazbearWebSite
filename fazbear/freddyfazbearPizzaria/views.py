@@ -1,7 +1,7 @@
 from django.shortcuts import render,redirect
 from django.http import HttpResponse
 from django.contrib.auth import authenticate, login, logout
-from .models import Animatronic
+from .models import Animatronic, Notes_message
 ## ------------------- CSRF Deactivate------------------- ##
 from django.views.decorators.csrf import csrf_exempt
 
@@ -37,6 +37,18 @@ def dashboard(request):
 @login_required
 def employee_monitoring(request):
     return render(request, 'freddyfazbearPizzaria/employee.html')
+
+## ------------------- Notes ------------------- ##
+@login_required
+def notes(request):
+    if request.method == "POST":
+        message = request.POST.get("message", "").strip()
+        if message:
+            Notes_message.objects.create(user=request.user, message=message[:500])
+        return redirect("notes")
+
+    notes_list = Notes_message.objects.select_related("user").order_by("-created_at")
+    return render(request, "freddyfazbearPizzaria/notes.html", {"notes": notes_list})
 
 ## ------------------- Login ------------------- ##
 @csrf_exempt

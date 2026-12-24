@@ -1,0 +1,45 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Staff Notes — Freddy Fazbear's Pizza</title>
+    <link rel="stylesheet" href="{% static 'css/notes_css.css' %}">
+    <link rel="stylesheet" href="{% static 'css/navbar_css.css' %}">
+</head>
+
+<body>
+
+    {% include 'freddyfazbearPizzaria/navbar.html' %}
+
+    <div class="wrap">
+        <h1>Staff Notes</h1>
+        <p class="sub">Leave a message for the next shift</p>
+
+        <form method="post" class="note-form">
+            {% csrf_token %}
+            <label for="message">New note</label>
+            <textarea id="message" name="message" rows="4" maxlength="500"
+                      placeholder="Write something for the next shift..." required></textarea>
+            <button type="submit">Add note</button>
+        </form>
+
+        <div class="note-list">
+            {% for note in notes %}
+            <div class="note-box">
+                <div class="note-head">
+                    <span class="note-user">{{ note.user.username }}</span>
+                    <span class="note-time">{{ note.created_at|date:"d/m/Y H:i" }}</span>
+                </div>
+                <div class="note-body">{{ note.message|linebreaksbr }}</div>
+            </div>
+            {% empty %}
+            <p class="sub">No notes yet.</p>
+            {% endfor %}
+        </div>
+    </div>
+</body>
+
+</html>
