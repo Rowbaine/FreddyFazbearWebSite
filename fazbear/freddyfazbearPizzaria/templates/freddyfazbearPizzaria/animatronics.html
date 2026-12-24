@@ -21,7 +21,8 @@
 
         <div class="unit-list">
             {% for animatronic in animatronics %}
-            <div class="unit-box">
+            <a href="{% url 'animatronicsDetail' animatronic.id %}">
+                <div class="unit-box">
                 <div class="unit-box-head">
                     <h3>{{ animatronic.name }}</h3>
                     <span
@@ -50,6 +51,7 @@
                     </div>
                 </div>
             </div>
+            </a>
             {% empty %}
             <p style="text-align:center; color:#888;">No animatronics registered yet. Add one in the admin panel.</p>
             {% endfor %}

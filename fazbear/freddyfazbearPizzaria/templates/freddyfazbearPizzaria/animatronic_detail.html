@@ -27,16 +27,32 @@
 
             <dl class="detail-list">
                 <dt>ID</dt>
-                <dd>—</dd>
+                <dd>{% if animatronic.id %}
+                    {{ animatronic.id }}
+                    {% else %}
+                    —
+                    {% endif %}</dd>
 
                 <dt>Name</dt>
-                <dd>—</dd>
+                <dd>{% if animatronic.name %}
+                    {{ animatronic.name }}
+                    {% else %}
+                    —
+                    {% endif %}</dd>
 
                 <dt>Health</dt>
-                <dd>—</dd>
+                <dd>{% if animatronic.health %}
+                    {{ animatronic.health }}
+                    {% else %}
+                    —
+                    {% endif %}</dd>
 
                 <dt>Description</dt>
-                <dd>—</dd>
+                <dd>{% if animatronic.description %}
+                    {{ animatronic.description }}
+                    {% else %}
+                    —
+                    {% endif %}</dd>
             </dl>
         </div>
     </div>

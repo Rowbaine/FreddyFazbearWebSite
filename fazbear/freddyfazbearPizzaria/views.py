@@ -16,11 +16,17 @@ def homepage(request):
 def troubleshoot(request):
     return render(request, 'freddyfazbearPizzaria/troubleshoot.html')
 
+## ------------------- Animatronics ------------------- ##
 @login_required
 def animatronics(request):
     animatronics_list = Animatronic.objects.all()
     context = { 'animatronics': animatronics_list}
     return render(request, 'freddyfazbearPizzaria/animatronics.html',context)
+
+def animatronicsDetail(request,pk):
+    target = Animatronic.objects.get(id=pk)
+    return render(request, 'freddyfazbearPizzaria/animatronic_detail.html', {'animatronic': target})
+
 
 @login_required
 def dashboard(request):
